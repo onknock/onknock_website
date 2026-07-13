@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- 모바일 디바이스 스케일링 자동 맞춤 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ONKNOCK (온노크) | Official Website</title>
+    <style>
+        /* 기본 초기화 및 화이트 테마 스타일 */
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 0;
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; 
+            text-align: center; 
+            background-color: #ffffff; 
+            color: #111111; 
+            letter-spacing: -0.5px;
+            /* 모바일 가로 스크롤 방지 */
+            overflow-x: hidden;
+        }
+        
+        /* 1. 상단 레이아웃 (로고 영역) */
+        header { 
+            padding: 30px 20px 20px; 
+        }
+        .logo-container {
+            max-width: 480px; 
+            margin: 0 auto;
+            min-height: 50px;
+        }
+        .logo-container a {
+            display: block;
+            text-decoration: none;
+        }
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 2. 메인 콘텐츠 (PRODUCT 영역) */
+        .main-content {
+            padding: 10px 20px 20px;
+        }
+        .content-container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* PRODUCT 상단 구분 섹션 타이틀 및 가로 선 */
+        .product-section-title {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        .product-section-title h3 {
+            font-size: 1.25em;
+            font-weight: 800;
+            color: #111111;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+        .product-section-title hr {
+            border: 0;
+            height: 2px;
+            background-color: #111111;
+            margin: 0;
+        }
+
+        /* PRODUCT 하단 종료 가로 선 */
+        .product-section-end-hr {
+            border: 0;
+            height: 2px;
+            background-color: #111111;
+            margin: 10px 0 0 0;
+        }
+
+        .game-list { 
+            width: 100%;
+            display: block;
+        }
+
+        /* 게임 아이템 카드 */
+        .game-item { 
+            width: 100%; 
+            background: #ffffff; 
+            border: 1px solid #e5e7eb;
+            border-radius: 16px; 
+            overflow: hidden; 
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06); 
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+        
+        /* 세로 비디오 영역 (9:16) */
+        .game-media { 
+            width: 240px; 
+            aspect-ratio: 9 / 16;
+            background: #f3f4f6; 
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .game-media video, 
+        .game-media img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            display: block;
+        }
+        
+        /* 게임 소개 정보 */
+        .game-info { 
+            flex: 1;
+            padding: 35px; 
+            text-align: left; 
+        }
+        .game-info h2 { 
+            margin: 0 0 12px 0; 
+            font-size: 1.6em; 
+            font-weight: 700;
+            color: #111111;
+        }
+        .game-info p { 
+            margin: 0; 
+            color: #4b5563; 
+            line-height: 1.6; 
+            font-size: 1.05em;
+        }
+
+        /* 3. 소셜 아이콘 버튼 영역 (왼쪽 정렬 및 다중 버튼 자동 정렬) */
+        .social-container { 
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 25px 20px 50px; 
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 12px; /* 버튼 간의 간격 */
+        }
+        .social-btn { 
+            color: #ffffff; 
+            text-decoration: none; 
+            border: none; 
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease-in-out; 
+            flex-shrink: 0;
+        }
+        
+        /* 인스타그램 전용 스타일 */
+        .instagram-btn {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.25);
+        }
+        .instagram-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+        }
+        .instagram-btn svg {
+            width: 32px;
+            height: 32px;
+            fill: #ffffff;
+            display: block;
+        }
+
+        /* 4. 푸터 영역 */
+        footer { 
+            padding: 40px 20px; 
+            background-color: #f9fafb; 
+            color: #6b7280; 
+            font-size: 0.85em; 
+            text-align: left; 
+            border-top: 1px solid #e5e7eb; 
+        }
+        .footer-container { 
+            max-width: 680px; 
+            margin: 0 auto; 
+        }
+        .footer-links { 
+            margin-bottom: 20px;
+        }
+        .footer-links a { 
+            color: #374151; 
+            margin-right: 20px; 
+            text-decoration: none; 
+            font-weight: 600; 
+        }
+        .footer-links a:hover { 
+            color: #000000; 
+        }
+        .footer-info { 
+            line-height: 1.8; 
+        }
+        .footer-info strong {
+            color: #111827;
+            font-size: 1.05em;
+        }
+
+        /* 📱 모바일 디바이스 스케일링 설정 */
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 15px 10px;
+            }
+            .logo-container {
+                max-width: 80%;
+            }
+            .main-content {
+                padding: 10px 15px 10px;
+            }
+            .product-section-title {
+                margin-bottom: 20px;
+            }
+            .product-section-title h3 {
+                font-size: 1.1em;
+            }
+            .game-item {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+            .game-media {
+                width: 100%;
+                max-width: 260px;
+                margin: 20px auto 0;
+                border-radius: 12px;
+            }
+            .game-info {
+                padding: 20px 20px 25px;
+                text-align: center;
+            }
+            .game-info h2 {
+                font-size: 1.35em;
+            }
+            .game-info p {
+                font-size: 0.95em;
+            }
+            .social-container {
+                padding: 20px 15px 40px;
+                gap: 10px;
+            }
+            .social-btn {
+                width: 46px;
+                height: 46px;
+                border-radius: 12px;
+            }
+            .instagram-btn svg {
+                width: 28px;
+                height: 28px;
+            }
+            footer {
+                padding: 35px 15px;
+            }
+            .footer-links a {
+                display: inline-block;
+                margin-right: 15px;
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 상단 로고 (메인 이동 링크 추가) -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="images/onknock1.jpg" alt="ONKNOCK">
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. 메인 콘텐츠 (PRODUCT 영역) -->
+    <main class="main-content">
+        <div class="content-container">
+            
+            <div class="product-section-title">
+                <h3>PRODUCT</h3>
+                <hr>
+            </div>
+
+            <section class="game-list">
+                <div class="game-item">
+                    <div class="game-media">
+                        <video id="introVideo" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                            <source src="videos/intro.mp4" type="video/mp4">
+                            <source src="videos/intro.mov" type="video/quicktime">
+                        </video>
+                    </div>
+                    <div class="game-info">
+                        <h2>TODAY'S TREASURE</h2>
+                        <p>처음 보는 곳에서 유적과 보물을 찾는 수집형 게임</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="product-section-end-hr">
+
+        </div>
+    </main>
+
+    <!-- 3. 소셜 아이콘 버튼 영역 (왼쪽 정렬) -->
+    <div class="social-container">
+        <a href="https://instagram.com/onknock_official" target="_blank" class="social-btn instagram-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+        </a>
+        <!-- 추후 새로운 링크 추가 시 여기에 <a class="social-btn ..."></a> 형태로 계속 추가하시면 왼쪽부터 차례대로 정렬됩니다. -->
+    </div>
+
+    <!-- 4. 푸터 영역 -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="terms.html">이용약관</a>
+                <a href="privacy.html">개인정보처리방침</a>
+                <a href="mailto:support@onknock.net">고객지원</a>
+            </div>
+            <div class="footer-info">
+                <strong>주식회사 온노크 (OnKnock Inc.)</strong><br>
+                대표이사: 이영주<br>
+                사업장 소재지: 세종특별자치시 나성북로 21, 701~703-A276호<br>
+                사업자등록번호: 534-87-04096 <!-- | 통신판매업신고번호: 제 0000-세종-0000 호 --><br>
+                이메일: onknock@onknock.net
+            </div>
+        </div>
+    </footer>
+
+    <!-- iOS 비디오 자동재생 보조 스크립트 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var video = document.getElementById('introVideo');
+            if (video) {
+                video.play().catch(function(error) {
+                    console.log("자동재생 대기:", error);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
